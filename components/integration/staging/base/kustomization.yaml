@@ -3,13 +3,13 @@ kind: Kustomization
 resources:
 - ../../base
 - ../../base/external-secrets
-- https://github.com/konflux-ci/integration-service/config/default?ref=66b88033d5106a13084e9a2e9f06bbe1c41ca302
-- https://github.com/konflux-ci/integration-service/config/snapshotgc?ref=66b88033d5106a13084e9a2e9f06bbe1c41ca302
+- https://github.com/konflux-ci/integration-service/config/default?ref=344519f61876b2d6946e2742112dba2e408039de
+- https://github.com/konflux-ci/integration-service/config/snapshotgc?ref=344519f61876b2d6946e2742112dba2e408039de
 
 images:
 - name: quay.io/konflux-ci/integration-service
   newName: quay.io/konflux-ci/integration-service
-  newTag: 66b88033d5106a13084e9a2e9f06bbe1c41ca302
+  newTag: 344519f61876b2d6946e2742112dba2e408039de
 
 configMapGenerator:
 - name: integration-config
