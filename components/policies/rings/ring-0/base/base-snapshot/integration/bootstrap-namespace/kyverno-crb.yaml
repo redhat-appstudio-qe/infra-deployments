@@ -12,20 +12,20 @@ rules:
   - serviceaccounts
   verbs:
   - create
+  - patch
   - get
   - list
   - watch
-  - patch
 - apiGroups:
   - rbac.authorization.k8s.io
   resources:
   - rolebindings
   verbs:
   - create
+  - patch
   - get
   - list
   - watch
-  - patch
 ---
 # To allow kyverno to create the RoleBinding,
 # the kyverno-background-controller's ServiceAccount
