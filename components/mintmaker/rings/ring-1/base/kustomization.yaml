@@ -8,19 +8,19 @@ resources:
 - base-snapshot/external-secrets
 - blackbox
 - mintmaker-plrs-rq.yaml
-- https://github.com/konflux-ci/mintmaker/config/default?ref=48fef6fb4b26d3048519be64db2e32d8792d2b18
-- https://github.com/konflux-ci/mintmaker/config/renovate?ref=48fef6fb4b26d3048519be64db2e32d8792d2b18
+- https://github.com/konflux-ci/mintmaker/config/default?ref=26eb8d6af9326769eb7fbc30f3045bc766d77a9b
+- https://github.com/konflux-ci/mintmaker/config/renovate?ref=26eb8d6af9326769eb7fbc30f3045bc766d77a9b
 namespace: mintmaker
 images:
 - name: quay.io/konflux-ci/mintmaker
   newName: quay.io/konflux-ci/mintmaker
-  newTag: 48fef6fb4b26d3048519be64db2e32d8792d2b18
+  newTag: 26eb8d6af9326769eb7fbc30f3045bc766d77a9b
 - name: quay.io/konflux-ci/mintmaker-renovate-image
   newName: quay.io/konflux-ci/mintmaker-renovate-image
-  newTag: 4e466e419f557e4e1e18133cfe78c55a1fc31998
+  newTag: 908139254bfa2d1d9d447da0ff50bb391d7c799a
 - name: quay.io/konflux-ci/mintmaker-schedule-calculator
   newName: quay.io/konflux-ci/mintmaker-schedule-calculator
-  newTag: b8be72b576e018711bd3319e87ce518dffaf0671
+  newTag: 827e0a7f346e29d7fc8f1709e7553626ca75a619
 - name: quay.io/openshift/origin-cli
   newName: quay.io/openshift/origin-cli
   newTag: 4.22.0
