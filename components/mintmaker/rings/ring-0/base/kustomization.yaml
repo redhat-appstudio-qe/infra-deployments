@@ -6,15 +6,15 @@ labels:
 resources:
 - base-snapshot
 - mintmaker-plrs-rq.yaml
-- https://github.com/konflux-ci/mintmaker/config/default?ref=c656fc4b86c768917e88d626ec7d0289346a9517
-- https://github.com/konflux-ci/mintmaker/config/renovate?ref=c656fc4b86c768917e88d626ec7d0289346a9517
+- https://github.com/konflux-ci/mintmaker/config/default?ref=0ef01f29b6d28cb83b8fd0ab5dbb14e48f4e8ac2
+- https://github.com/konflux-ci/mintmaker/config/renovate?ref=0ef01f29b6d28cb83b8fd0ab5dbb14e48f4e8ac2
 images:
 - name: quay.io/konflux-ci/mintmaker
   newName: quay.io/konflux-ci/mintmaker
-  newTag: c656fc4b86c768917e88d626ec7d0289346a9517
+  newTag: 0ef01f29b6d28cb83b8fd0ab5dbb14e48f4e8ac2
 - name: quay.io/konflux-ci/mintmaker-renovate-image
   newName: quay.io/konflux-ci/mintmaker-renovate-image
-  newTag: 9a8948298db52d6fa1fe3470bebb1030101deaf8
+  newTag: 1e23597014eb292d9454857d8cd0c4459943ff56
 - name: quay.io/konflux-ci/mintmaker-schedule-calculator
   newName: quay.io/konflux-ci/mintmaker-schedule-calculator
   newTag: 505e6778a8f06a5a689cc288890088f555335439
