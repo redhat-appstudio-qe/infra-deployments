@@ -33,6 +33,12 @@ spec:
       destination:
         namespace: konflux-operator
         server: '{{server}}'
+      ignoreDifferences:
+        - group: konflux.konflux-ci.dev
+          kind: Konflux
+          name: konflux
+          jsonPointers:
+            - /spec/info/spec/bannerOverride
       syncPolicy:
         automated:
           prune: true
@@ -40,6 +46,7 @@ spec:
         syncOptions:
           - CreateNamespace=true
           - SkipDryRunOnMissingResource=true
+          - RespectIgnoreDifferences=true
         retry:
           limit: -1
           backoff:
