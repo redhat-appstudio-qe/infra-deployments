@@ -2455,14 +2455,21 @@ TEST_COMBINATIONS: Dict[str, TestCombination] = {
     },
 }
 
-# Dev and staging configs select the CVE class. Production rings keep the
-# previous priority chain until this change is promoted.
+# Dev, staging, and ring-2 configs select the CVE class. Later production
+# rings keep the previous priority chain until this change is promoted.
 # Provider-specific title shapes are checked on the development config.
 _CVE_CONFIGS = (
     "development",
     "staging",
     "staging-kflux-stg-p02",
     "staging-multikueue-hub",
+    "production-kflux-fedora-01",
+    "production-kflux-lw-p01",
+    "production-kflux-ocp-p01",
+    "production-kflux-osp-p01",
+    "production-kflux-prd-rh03",
+    "production-kflux-rhel-p01",
+    "production-stone-prod-p01",
 )
 _CVE_SMOKE = (
     "cve_push_sha_title",
