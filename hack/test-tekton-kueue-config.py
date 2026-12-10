@@ -1427,6 +1427,19 @@ PIPELINERUN_DEFINITIONS: Dict[str, PipelineRunTestData] = {
             _GIT_TITLE: "Merge branch 'cve-fix' into 'main'\n\nCVE-2024-12345 openssl",
         },
     ),
+    # Integration Service labels a GitLab push pipelinesascode.tekton.dev/event-type=Push.
+    "cve_gitlab_push_sha_title": _cve_pipelinerun(
+        "GitLab Push event whose sha-title contains a CVE id",
+        "konflux-post-merge-cve-build",
+        (_PAC_EVENT, "Push"),
+        {_SHA_TITLE: "fix CVE-2024-12345\n"},
+    ),
+    "cve_gitlab_push_no_match": _cve_pipelinerun(
+        "GitLab Push event without a CVE id stays a normal post-merge build",
+        "konflux-post-merge-build",
+        (_PAC_EVENT, "Push"),
+        {_SHA_TITLE: "Merge branch 'feature' into 'main'"},
+    ),
     "cve_push_gitlab_sha_only": _cve_pipelinerun(
         "GitLab merge sha-title without git-title stays a normal post-merge build",
         "konflux-post-merge-build",
@@ -2455,14 +2468,21 @@ TEST_COMBINATIONS: Dict[str, TestCombination] = {
     },
 }
 
-# Dev and staging configs select the CVE class. Production rings keep the
-# previous priority chain until this change is promoted.
+# Dev, staging, and ring-2 configs select the CVE class. Later production
+# rings keep the previous priority chain until this change is promoted.
 # Provider-specific title shapes are checked on the development config.
 _CVE_CONFIGS = (
     "development",
     "staging",
     "staging-kflux-stg-p02",
     "staging-multikueue-hub",
+    "production-kflux-fedora-01",
+    "production-kflux-lw-p01",
+    "production-kflux-ocp-p01",
+    "production-kflux-osp-p01",
+    "production-kflux-prd-rh03",
+    "production-kflux-rhel-p01",
+    "production-stone-prod-p01",
 )
 _CVE_SMOKE = (
     "cve_push_sha_title",
@@ -2496,6 +2516,26 @@ for _case in _CVE_DEV_ONLY:
         "pipelinerun_key": _case,
         "config_key": "development",
     }
+# GitLab post-merge builds use event-type Push. Only ring 2 recognizes it.
+_CVE_RING2_CONFIGS = (
+    "production-kflux-fedora-01",
+    "production-kflux-lw-p01",
+    "production-kflux-ocp-p01",
+    "production-kflux-osp-p01",
+    "production-kflux-prd-rh03",
+    "production-kflux-rhel-p01",
+    "production-stone-prod-p01",
+)
+_CVE_GITLAB_PUSH = (
+    "cve_gitlab_push_sha_title",
+    "cve_gitlab_push_no_match",
+)
+for _config_key in _CVE_RING2_CONFIGS:
+    for _case in _CVE_GITLAB_PUSH:
+        TEST_COMBINATIONS[f"{_case}__{_config_key}"] = {
+            "pipelinerun_key": _case,
+            "config_key": _config_key,
+        }
 # The mintmaker source-branch rule is evaluated before the CVE rule, so a
 # tenant pull request from konflux/mintmaker/ keeps that lower class even
 # when the title contains a CVE id. kflux-hub-stg-01 and kflux-stg-p02 have
