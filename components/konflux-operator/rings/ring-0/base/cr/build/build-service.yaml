@@ -28,4 +28,4 @@ spec:
         manager:
           env:
             - name: IMAGE_TAG_ON_PR_EXPIRATION
-              value: ""
+              value: "5d"
