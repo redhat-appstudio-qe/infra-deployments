@@ -3,16 +3,16 @@ kind: Kustomization
 namespace: multi-platform-controller
 resources:
 - base-snapshot
-- https://github.com/konflux-ci/multi-platform-controller/deploy/operator?ref=7631855eb7b2aa63d74ef01e04beada340b3bc99
-- https://github.com/konflux-ci/multi-platform-controller/deploy/otp?ref=7631855eb7b2aa63d74ef01e04beada340b3bc99
+- https://github.com/konflux-ci/multi-platform-controller/deploy/operator?ref=509ca542c55dc9b791944bd17a59779e0365da2a
+- https://github.com/konflux-ci/multi-platform-controller/deploy/otp?ref=509ca542c55dc9b791944bd17a59779e0365da2a
 - host-config-cm.yaml
 images:
 - name: multi-platform-controller
   newName: quay.io/konflux-ci/multi-platform-controller
-  newTag: 7631855eb7b2aa63d74ef01e04beada340b3bc99
+  newTag: 509ca542c55dc9b791944bd17a59779e0365da2a
 - name: multi-platform-otp-server
   newName: quay.io/konflux-ci/multi-platform-controller-otp-service
-  newTag: 7631855eb7b2aa63d74ef01e04beada340b3bc99
+  newTag: 509ca542c55dc9b791944bd17a59779e0365da2a
 patches:
 - path: patches/logs-in-console-format-cmd-arg-patch.yaml
   target:

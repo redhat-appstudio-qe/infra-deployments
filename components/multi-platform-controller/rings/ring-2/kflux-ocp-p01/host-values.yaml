@@ -206,7 +206,7 @@ staticHosts:
     secret: "ibm-ppc64le-ssh-key-wdc"
     user: "root"
 
- # s390
+  # s390x
   s390x-static-1:
     address: "10.130.85.132"
     concurrency: "4"
