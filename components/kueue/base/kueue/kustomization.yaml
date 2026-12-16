@@ -5,5 +5,7 @@ resources:
 - ns.yaml
 - operator-group.yaml
 - subscription.yaml
+- kueue-tekton-permissions-cr.yaml
+- kueue-tekton-permissions-binding-crb.yaml
 
 namespace: openshift-kueue-operator
