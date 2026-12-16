@@ -4,4 +4,4 @@ resources:
 - base-snapshot
 images:
 - name: quay.io/konflux-ci/etcd-shield
-  newTag: 7ac24cff0fb8fe823035376ee5d66684652c6540
+  newTag: 454c494f32f8f56d975a236d170177a5c9a22dba
