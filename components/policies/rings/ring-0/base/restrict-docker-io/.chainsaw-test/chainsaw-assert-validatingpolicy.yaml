@@ -1,0 +1,10 @@
+apiVersion: policies.kyverno.io/v1
+kind: ValidatingPolicy
+metadata:
+  name: restrict-docker-io-images
+status:
+  conditionStatus:
+    conditions:
+    - reason: Succeeded
+      status: "True"
+      type: Ready
