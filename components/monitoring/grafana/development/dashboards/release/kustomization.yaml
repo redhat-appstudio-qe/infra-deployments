@@ -1,4 +1,4 @@
 apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
 resources:
-- https://github.com/konflux-ci/release-service/config/grafana/?ref=078bc645d468f48df8c6def18c47ed8f5e9b1f1a
+- https://github.com/konflux-ci/release-service/config/grafana/?ref=54a00223f246715dbc09fda41f7e5818905c0907
